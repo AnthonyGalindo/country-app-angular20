@@ -1,0 +1,9 @@
+
+<country-search-input (searchEmit)="query.set($event)" placeHolder="Buscar por capital" [inicialValue]="query()"  />
+
+@if ( countryResource.error() ) {
+  <h3 class="mt-4  ml-5"> {{countryResource.error()}} </h3>
+} @if( countryResource.hasValue() ) {
+  <country-list [countries]="countryResource.value()"  />
+}
+

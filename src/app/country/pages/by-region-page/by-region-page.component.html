@@ -1,0 +1,21 @@
+
+<!-- <country-list ></country-list> -->
+<!-- <button class="btn btn-primary" (click)="query.set( regions[0] )" >Aqui</button> -->
+
+@for (region of regionFor ; track $index) {
+  <button class="btn btn-outline m-2 w-[100px]" [class]="region.estilo" [class.btn-outline]=" region.name !== queryRegion() " (click)="queryRegion.set(region.name)"    > {{region.name}} </button>
+}
+
+<!-- <button class="btn btn-outline btn-primary mr-1" (click)="query.set( regions[0] )" >Africa</button>
+<button class="btn btn-outline btn-secondary mr-1" (click)="query.set( regions[1] )" >Americas</button>
+<button class="btn btn-outline btn-accent mr-1" (click)="query.set( regions[2] )" >Asia</button>
+<button class="btn btn-outline btn-info mr-1" (click)="query.set( regions[3] )" >Europe</button>
+<button class="btn btn-outline btn-success mr-1" (click)="query.set( regions[4] )" >Oceania</button>
+<button class="btn btn-outline btn-warning mr-1"  (click)="query.set( regions[5] )" >Antarctic</button> -->
+<!-- <button class="btn btn-outline btn-error" (click)="query.set( regions[6] )" >Error</button> -->
+
+  <country-list [countries]=" regionResource.value() ?? [] "
+   [errorMessage]="regionResource.error()"
+   [isLoading]="regionResource.isLoading()"
+  />
+

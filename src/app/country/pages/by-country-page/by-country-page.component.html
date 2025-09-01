@@ -1,0 +1,23 @@
+<country-search-input (searchEmit)="query.set($event)" placeHolder="Buscar por país" [inicialValue]="query()"   />
+
+
+  <country-list
+   [countries]="countrysResource.value() ?? []"
+   [errorMessage]="countrysResource.error()"
+   [isLoading]="countrysResource.isLoading()"
+
+  ></country-list>
+
+
+<!-- @if ( countrysResource.error() ) {
+  <h3 class="mt-4  ml-5"> {{countrysResource.error()}} </h3>
+} @if( countrysResource.hasValue() ) {
+  <country-list [countries]="countrysResource.value()"/>
+} -->
+
+
+ <!-- [isEmpty]="countrysResource.hasValue() " -->
+
+
+
+

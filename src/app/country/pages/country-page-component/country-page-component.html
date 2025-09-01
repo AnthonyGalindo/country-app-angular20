@@ -1,0 +1,12 @@
+
+@if ( countryCodeResource.hasValue() ) {
+<country-information [country]="countryCodeResource.value()"/>
+}
+
+@if ( countryCodeResource.error() ){
+  <app-not-found/>
+}
+
+@if(countryCodeResource.isLoading()){
+  <div class="flex justify-center"> Cargando <span class="ml-5"></span> <span class="loading loading-spinner loading-xl"></span> </div>
+}
